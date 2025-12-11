@@ -1,0 +1,129 @@
+/*client/src/App.css*/
+
+:root {
+  --bg-dark: #1e1e2e;
+  --bg-main: #2b2b3b;
+  --card-bg: #3a3a4b;
+  --accent: #7f5af0;
+  --text-main: #fffffe;
+  --text-secondary: #94a1b2;
+  --green-success : #2cb67d;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden; /* Empêche de scroller toute la page */
+}
+/* Le conteneur global qui divise l'écran en 2*/
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* COLONNE GAUCHE (Sidebar)*/
+.sidebar {
+  width: 250px;
+  background-color: var(--bg-dark);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #3d3d50;
+}
+
+.logo {
+  font-size : 24px;
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-item {
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-item:hover, .menu-item.active {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-weight: bold;
+}
+
+/* COLONNE DROITE (Contenu principal)*/
+.main-content {
+  flex: 1; /* Prend tout l'espace restant */
+  background-color: var(--bg-main);
+  padding: 40px;
+  overflow-y: auto; /* Permet de scroller si trop de messages*/
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.status {
+  color : var(--green-success);
+  font-size: 14px;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--green-success);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/*GRILLE DES MESSAGES*/
+.message-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /*Responsive auto*/
+  gap: 20px;
+}
+
+.message-card {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  border-left: 4px solid var(--accent);
+}
+
+.message-card:hover {
+  transform: translateY(-5px);/*Léger effet de levée au survol */
+}
+
+.msg-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 0.9em;
+  color: var(--text-secondary);
+}
+
+.msg-body {
+  font-size: 1.1em;
+  line-height: 1.4em;
+}

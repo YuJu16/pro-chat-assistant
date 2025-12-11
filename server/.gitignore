@@ -1,0 +1,11 @@
+# --- 1. LES CLASSIQUES (Pour ne pas alourdir) ---
+node_modules/
+npm-debug.log
+
+# --- 2. SÉCURITÉ ABSOLUE (Tes secrets) ---
+.env
+
+# --- 3. WHATSAPP (Ta session de connexion) ---
+# Si tu envoies ça, quelqu'un peut utiliser ton WhatsApp !
+.wwebjs_auth/
+.wwebjs_cache/
